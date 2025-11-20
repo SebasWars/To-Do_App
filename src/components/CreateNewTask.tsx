@@ -1,50 +1,22 @@
-import type { task } from "../types";
-import React, { useState } from "react";
+import { useState } from "react";
 
-const CreateTask = ({
-  state,
-  setState,
-  setTaskList,
-}: {
+interface CreateTaskProps {
   state: boolean;
-  setState: React.Dispatch<boolean>;
-  setTaskList: React.Dispatch<React.SetStateAction<task[]>>;
-}) => {
-  
-  const [taskData, setTaskData] = useState<task>({
-    task: "",
-    id: crypto.randomUUID(),
-    description: "",
-    date: "",
-    priority: "",
-    complete: false,
-  });
+  setState: React.Dispatch<React.SetStateAction<boolean>>;
+  fetchData: (
+    action: string,
+    method: "GET" | "POST" | "PUT" | "DELETE",
+    body?: any
+  ) => Promise<void>;
+}
 
-  const inputHandler = (e: React.ChangeEvent<HTMLInputElement>) => {
-    const { name, value } = e.target;
-    setTaskData((prev) => ({ ...prev, [name]: value }));
-  };
+const CreateTask = ({ state, setState, fetchData }: CreateTaskProps) => {
 
-  const changePriority = (priority: "High" | "Medium" | "Low") => {
-    setTaskData((prev) => ({ ...prev, priority }));
-  };
+  const [task, setTask] = useState('');
+  const CREATE_TODO = "https://playground.4geeks.com/todo/todos/Sebas";
 
-  const updateTaskList = () => {
-    if (!taskData.task || !taskData.date || !taskData.priority) return;
-    setTaskList((prev) => [...prev, taskData]);
-    setState(false);
-    clearInputs();
-  };
-
-  const clearInputs = () => {
-    setTaskData({
-      task: "",
-      id: crypto.randomUUID(),
-      description: "",
-      date: "",
-      priority: "",
-      complete: false,
-    });
+  const HANDLE_INPUT_TASK = (e: React.ChangeEvent<HTMLInputElement>) => {
+    setTask(e.target.value);
   };
 
   return (
@@ -58,57 +30,29 @@ const CreateTask = ({
           <i className="fa-solid fa-plus"></i>
         </button>
       </div>
+
       <div className="inputs_section">
         <div className="task_inputs flex flex-col">
           <label htmlFor="task">Tile</label>
           <input
             name="task"
+            value={task}
+            onChange={HANDLE_INPUT_TASK}
             id="task"
-            value={taskData.task}
-            onChange={inputHandler}
             type="text"
           />
-          <label htmlFor="description">Description</label>
-          <input
-            name="description"
-            id="description"
-            value={taskData.description}
-            onChange={inputHandler}
-            type="text"
-            placeholder="Optional"
-          />
-          <label htmlFor="date">Date</label>
-          <input
-            name="date"
-            id="date"
-            value={taskData.date}
-            onChange={inputHandler}
-            type="date"
-          />
-        </div>
-
-        <div className="priority flex justify-evenly">
-          <button
-            className={taskData.priority === "High" ? "active" : ""}
-            onClick={() => changePriority("High")}
-          >
-            High
-          </button>
-          <button
-            className={taskData.priority === "Medium" ? "active" : ""}
-            onClick={() => changePriority("Medium")}
-          >
-            Medium
-          </button>
-          <button
-            className={taskData.priority === "Low" ? "active" : ""}
-            onClick={() => changePriority("Low")}
-          >
-            Low
-          </button>
         </div>
       </div>
-      <button onClick={updateTaskList} className="createTaskBtn">
+
+      <button
+        onClick={() => {
+          setState(false)
+          if(task === '') return;
+          fetchData(CREATE_TODO, "POST", { label: task, is_done: false })
+          setTask('')
+        }}
+        className="createTaskBtn"
+      >
         Add
       </button>
     </div>

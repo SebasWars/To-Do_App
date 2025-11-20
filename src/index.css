@@ -61,10 +61,9 @@ button {
 .taskSection {
   position: absolute;
   left: 0;
-  bottom: 100px;
   opacity: 0;
+  top: -10px;
   width: 100%;
-  height: 80%;
   background-color: rgba(0, 0, 0, 0.555);
   border-radius: 1rem;
   padding: 1rem;
@@ -75,7 +74,7 @@ button {
 
 .taskSection.show {
   opacity: 1;
-  bottom: 0;
+  top: 0;
   pointer-events: all;
 }
 
@@ -124,17 +123,6 @@ button {
   }
 }
 
-.priority button {
-  padding: 0.7rem 2rem;
-  border-radius: 0.5rem;
-  background-color: rgb(0, 132, 255);
-}
-
-.priority button.active {
-  transition: 0.2s;
-  background-color: rgb(33, 48, 164);
-}
-
 .createTaskBtn {
   background-color: rgb(16, 186, 16);
   padding: 0.5rem 2rem;
@@ -155,19 +143,18 @@ button {
 
 .task_container {
   width: 90%;
+  height: 80px;
   margin: 1rem auto;
   padding: 0.5rem 1rem;
   background-color: rgb(80, 80, 80);
   border-radius: 1rem;
 
   .title {
-    border-bottom: 1px solid rgb(149, 148, 148);
+    width: 75%;
     margin-bottom: 0.2rem;
-    padding-bottom: 0.2rem;
     h1 {
-      font-size: 1.5rem;
-      font-weight: 700;
-      margin: 0;
+      font-size: 1rem;
+      font-weight: 500;
     }
     p {
       color: rgb(126, 126, 126);
@@ -175,8 +162,7 @@ button {
   }
 
   .task_body {
-    width: 100%;
-    display: flex;
+    width: 20%;
     h2 {
       font-weight: 800;
       margin-right: 1rem;
@@ -184,11 +170,18 @@ button {
     p {
       color: rgb(152, 149, 149);
     }
-    .remove_task_btn{
-      padding: .2rem .3rem;
+    .remove_task_btn {
+      padding: 0.2rem 0.3rem;
       border-radius: 50%;
-      margin: .2rem;
+      margin: 0.2rem;
       background-color: rgba(255, 0, 0, 0.559);
+    }
+
+    .complete_task_btn {
+      padding: 0.2rem 0.3rem;
+      border-radius: 50%;
+      margin: 0.2rem;
+      background-color: rgba(19, 252, 46, 0.559);
     }
   }
 }
